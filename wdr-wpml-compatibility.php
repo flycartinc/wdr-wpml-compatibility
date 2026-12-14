@@ -3,17 +3,17 @@
  * Plugin Name:          Discount Rules: WPML Compatibility
  * Plugin URI:           https://www.flycart.org/products
  * Description:          WPML compatibility add-on.
- * Version:              1.1.0
- * Requires at least:    6.0
- * Requires PHP:         7.4
+ * Version:              3.0.0
+ * Requires at least:    7.1
+ * Requires PHP:         8.1
  * Author:               Flycart
  * Author URI:           https://www.flycart.org
  * Text Domain:          wdr-wpml-compatibility
  * Domain Path:          /i18n/languages
  * License:              GPL v3 or later
  * License URI:          https://www.gnu.org/licenses/gpl-3.0.html
- * WC requires at least: 7.0
- * WC tested up to:      10.2
+ * WC requires at least: 11.3
+ * WC tested up to:      11.3
  * Requires Plugins:     woocommerce
  */
 

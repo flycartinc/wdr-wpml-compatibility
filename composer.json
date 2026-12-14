@@ -1,14 +1,14 @@
 {
   "name": "flycartinc/wdr-wpml-compatibility",
   "description": "WPML compatibility add-on.",
-  "version": "1.1.0",
+  "version": "3.0.0",
   "minimum-stability": "stable",
   "prefer-stable": true,
   "type": "wordpress-plugin",
   "authors": [
     {
-      "name": "Anantharaj B",
-      "email": "anantharaj@flycart.org"
+      "name": "Flycart",
+      "email": "support@flycart.org"
     }
   ],
   "license": "GPL-3.0-or-later",
