@@ -37,10 +37,11 @@ class Plugin
      */
     public static function checkAddonDependencies($plugin_name)
     {
+        // Discount Rules v3's minimum, as the plugin header (Requires PHP / Requires at least / WC requires at least)
         $error_message = self::getDependenciesError([
-            'php' => '7.4',
-            'wordpress' => '6.0',
-            'woocommerce' => '7.0',
+            'php' => '8.1',
+            'wordpress' => '7.1',
+            'woocommerce' => '11.3',
         ], $plugin_name);
 
         if ($error_message === false && !self::isDiscountRulesActive()) {
@@ -83,20 +84,16 @@ class Plugin
     /**
      * Whether Woo Discount Rules is actually running in v3 (Core) mode.
      *
-     * A site can have v3.x installed but be switched back to embedded v2 mode via
-     * is_wdr_load_v2(); this addon only targets v3 Core and must stay inactive then.
+     * v3 fires `wdr_after_init` at the end of its Route::init(), which runs only past v3's
+     * minimum-requirement gate and its own dependency check, and never in v2 mode. A defined
+     * WDR_PLUGIN_VERSION is not enough: below the minimum it is defined while v3 stays off.
+     * Read on `init` or later (every plugin file has loaded by then).
      *
      * @return bool
      */
     public static function isWdrV3Active()
     {
-        if (function_exists('is_wdr_load_v2') && is_wdr_load_v2()) {
-            return false;
-        }
-        if (!defined('WDR_PLUGIN_VERSION') || !self::isVersionAtLeast(WDR_PLUGIN_VERSION, '3.0.0')) {
-            return false;
-        }
-        return class_exists('\WDR\Core\Helpers\Plugin');
+        return did_action('wdr_after_init') > 0;
     }
 
     /**
