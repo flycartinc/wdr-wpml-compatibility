@@ -42,5 +42,12 @@ class Main
 
         // remove wpml term hooks
         add_action('wdr_remove_third_party_term_hooks', [Controller::class, 'removeThirdPartyTermHooks']);
+
+        // show the language in category labels: the searches, then a saved rule's own
+        add_filter('wdr_categories_filter_fetch', [Controller::class, 'addCategoryLanguage']);
+        add_filter('wdr_categories_gift_filter_fetch', [Controller::class, 'addCategoryLanguage']);
+        add_filter('wdr_categories_condition_fetch', [Controller::class, 'addCategoryLanguage']);
+        add_filter('wdr_category_combination_condition_fetch', [Controller::class, 'addCategoryLanguage']);
+        add_filter('wdr_get_rule', [Controller::class, 'addRuleCategoryLanguage']);
     }
 }
