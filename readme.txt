@@ -16,6 +16,8 @@ An add-on for Discount Rules for WooCommerce. Discount Rules can limit a rule to
 own. This add-on tells Discount Rules which languages your site has and which one the shopper is on:
 
 * **Rule editor** — the **Language** picker lists WPML's active languages (Discount Rules Free and Pro).
+* **Category search** (Pro) — filters, conditions, gifts and Buy X Get Y - Categories offer the categories of every language,
+  each with its language: "Clothing (en)", "Clothing (ta)".
 * **Shop and cart** — a rule limited to a language applies only on that language's pages.
 * **Gifts and auto add** (Pro) — a gift or auto-added product of another language is not added.
 * **Language switch** — auto-added gifts are replaced by the new language's copies; a gift the shopper picked is removed so it
@@ -44,7 +46,13 @@ and cross-sells are Discount Rules Pro features.
 = My English rule does not discount the translated product. =
 
 Expected for rules built on products, categories, tags or attributes: the translated product and its terms have their own ids.
-Create the rule for each language, or use a filter that matches every language (SKU, All products, On sale).
+Create the rule for each language, pick the category of both languages in one Category filter, or use a filter that matches every
+language (SKU, All products, On sale).
+
+= Only one of two categories with the same name is listed. =
+
+WPML offers the categories of the current admin language only; this add-on lifts that for Discount Rules' searches. If one is
+missing, the add-on is most likely not running: look for its notice in wp-admin, which names the missing requirement.
 
 = A rule limited to a language runs everywhere. =
 
@@ -63,6 +71,10 @@ Use the Multi-currency add-on (WPML with WooCommerce Multilingual is a supported
 No. It needs Discount Rules 3.0 running in v3 mode; in v2 mode it does nothing (v2 has its own WPML handling).
 
 == Changelog ==
+
+= 3.0.1 =
+* Category labels show the language — "Clothing (en)", "Clothing (ta)" — in the searches and in saved rules, so a category and its
+  translation with the same name can be told apart.
 
 = 3.0.0 =
 * For Discount Rules v3: WPML's languages in the rule editor's Language picker, language-limited rules on each front.
