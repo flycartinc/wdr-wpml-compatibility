@@ -39,4 +39,22 @@ class WPML
         // WPML returns a WP_Error for unknown posts; fail open like missing language info.
         return !is_array($language_info) || empty($language_info['different_language']);
     }
+
+    /**
+     * Get the language code of a product category; empty when WPML has none for it.
+     *
+     * @param int $category_id
+     * @return string
+     */
+    public static function getCategoryLanguage(int $category_id): string
+    {
+        $category = get_term($category_id, 'product_cat');
+        if (!$category instanceof \WP_Term) {
+            return '';
+        }
+        return (string)apply_filters('wpml_element_language_code', '', [
+            'element_id' => $category->term_taxonomy_id,
+            'element_type' => 'product_cat',
+        ]);
+    }
 }

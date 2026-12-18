@@ -208,4 +208,56 @@ class Controller
         remove_filter('get_term', [$sitepress, 'get_term_adjust_id'], 1);
         remove_filter('terms_clauses', [$sitepress, 'terms_clauses'], 10);
     }
+
+    /**
+     * Add the language to category labels: a category and its translation can have the same name — "Clothing (en)", "Clothing (ta)".
+     *
+     * @param array $options List of label and value (category id) pairs.
+     * @return array
+     */
+    public static function addCategoryLanguage($options)
+    {
+        if (empty($options) || !is_array($options)) {
+            return $options;
+        }
+        // WPML would turn every id into the current language's category
+        self::removeThirdPartyTermHooks();
+        foreach ($options as $key => $option) {
+            $language = isset($option['label'], $option['value']) ? WPML::getCategoryLanguage((int)$option['value']) : '';
+            if ($language !== '') {
+                $options[$key]['label'] .= ' (' . $language . ')';
+            }
+        }
+        return $options;
+    }
+
+    /**
+     * Add the language to the category labels of a rule the editor loads: filters, gifts, conditions and Buy X Get Y - Categories rows.
+     *
+     * @param array $rule
+     * @return array
+     */
+    public static function addRuleCategoryLanguage($rule)
+    {
+        foreach (['filters', 'gift_filters'] as $section) {
+            foreach ($rule[$section] ?? [] as $key => $row) {
+                if (($row['type'] ?? '') === 'product_category' && isset($row['value'])) {
+                    $rule[$section][$key]['value'] = self::addCategoryLanguage($row['value']);
+                }
+            }
+        }
+        $condition_fields = ['cart_item_product_category' => 'value', 'cart_item_category_combination' => 'category'];
+        foreach ($rule['conditions'] ?? [] as $key => $row) {
+            $field = $condition_fields[$row['type'] ?? ''] ?? '';
+            if (isset($row['options'][$field])) {
+                $rule['conditions'][$key]['options'][$field] = self::addCategoryLanguage($row['options'][$field]);
+            }
+        }
+        foreach ($rule['discount_data']['ranges'] ?? [] as $key => $range) {
+            if (isset($range['categories'])) {
+                $rule['discount_data']['ranges'][$key]['categories'] = self::addCategoryLanguage($range['categories']);
+            }
+        }
+        return $rule;
+    }
 }
